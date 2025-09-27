@@ -1,4 +1,4 @@
-# Scriber Docs
+# Scriber Reference
 
 ## Document Settings
 
@@ -54,7 +54,9 @@ Wrap each snippet inside an active `with pdf.document(...):` context as shown ab
 
 ### Containers
 
-#### `row(gap=None, justify="start", equal=False, grow=None, **props)`
+#### Row
+
+`row(gap=None, justify="start", equal=False, grow=None, **props)`
 - Horizontal container that lays out children left-to-right.
 - **gap** (*spacing token | float | None*) – Space between children; defaults to theme spacing `md`.
 - **justify** (*str*) – Horizontal distribution: `start`, `center`, or `end`.
@@ -70,7 +72,9 @@ with ui.row(gap="lg", justify="center"):
     ui.text("Right cell")
 ```
 
-#### `column(gap=None, grow=None, **props)`
+#### Column
+
+`column(gap=None, grow=None, **props)`
 - Vertical stacking container.
 - **gap** (*spacing token | float | None*) – Space between children; defaults to `md`.
 - **grow** (*int | None*) – Optional growth weight when nested inside rows.
@@ -84,7 +88,9 @@ with ui.column(gap="sm"):
     ui.text("Line two")
 ```
 
-#### `card(padding=None, grow=None, radius=None, **props)`
+#### Card
+
+`card(padding=None, grow=None, radius=None, **props)`
 - Card container that applies padding and optional corner radius to its content.
 - **padding** (*spacing token | float | None*) – Inner padding; defaults to `lg`.
 - **grow** (*int | None*) – Optional growth weight in parent layouts.
@@ -101,7 +107,9 @@ with ui.card(padding="lg"):
 
 ### Typography & Numbers
 
-#### `text(content, muted=False, **props)`
+#### Text
+
+`text(content, muted=False, **props)`
 - Paragraph text element with theme-aware styling.
 - **content** (*str*) – Text to display.
 - **muted** (*bool*) – When `True`, uses the theme muted color (`variant="muted"`).
@@ -115,7 +123,9 @@ ui.text("Standard paragraph text")
 ui.text("Muted helper copy", muted=True)
 ```
 
-#### `h1(content, **props)` / `h2(content, **props)` / `h3(content, **props)`
+#### Headings (`h1`/`h2`/`h3`)
+
+`h1(content, **props)`, `h2(content, **props)`, `h3(content, **props)`
 - Heading variants mapped to theme typography tokens.
 - **content** (*str*) – Heading text.
 - `**props` – Additional keyword arguments passed to the underlying `TextNode`.
@@ -128,7 +138,9 @@ ui.h2("Section Heading")
 ui.h3("Subsection Heading")
 ```
 
-#### `number(value, kind="decimal", decimals=None, prefix=None, suffix=None, **props)`
+#### Number
+
+`number(value, kind="decimal", decimals=None, prefix=None, suffix=None, **props)`
 - Renders a numeric value using document formatting rules.
 - **value** (*Any*) – Number or string to format.
 - **kind** (*str*) – One of `decimal`, `currency`, `percent`, `int`, `thousands` (defaults to `decimal`).
@@ -145,7 +157,9 @@ ui.number(0.823, kind="percent", suffix=" of goal")
 
 ### UI Elements
 
-#### `badge(content, variant="default", **props)`
+#### Badge
+
+`badge(content, variant="default", **props)`
 - Pill-style badge for short labels.
 - **content** (*str*) – Badge text.
 - **variant** (*str*) – Visual variant token; defaults to `default`.
@@ -157,7 +171,9 @@ from scriber import ui
 ui.badge("Active", variant="success")
 ```
 
-#### `button(content, variant="primary", **props)`
+#### Button
+
+`button(content, variant="primary", **props)`
 - Action button element.
 - **content** (*str*) – Button label.
 - **variant** (*str*) – Variant token such as `primary`, `secondary`, etc.
@@ -171,7 +187,9 @@ ui.button("Download Report", variant="secondary")
 
 ### Layout & Spacing
 
-#### `separator(thickness=None, color=None, style=None, margin=None, margin_top=None, margin_bottom=None, **props)`
+#### Separator
+
+`separator(thickness=None, color=None, style=None, margin=None, margin_top=None, margin_bottom=None, **props)`
 - Horizontal rule used to divide content blocks.
 - **thickness** (*float | None*) – Line thickness in points.
 - **color** (*str | tuple | None*) – Theme color key or hex string.
@@ -186,7 +204,9 @@ from scriber import ui
 ui.separator(style="dashed", margin="lg")
 ```
 
-#### `labeled_separator(text, thickness=None, color=None, style=None, gap=None, margin=None, margin_top=None, margin_bottom=None, muted=True, **props)`
+#### Labeled Separator
+
+`labeled_separator(text, thickness=None, color=None, style=None, gap=None, margin=None, margin_top=None, margin_bottom=None, muted=True, **props)`
 - Separator with a centered label.
 - **text** (*str*) – Label text.
 - **thickness** (*float | None*) – Line thickness in points.
@@ -203,7 +223,9 @@ from scriber import ui
 ui.labeled_separator("Overview", gap="sm")
 ```
 
-#### `spacer(size=None, **props)`
+#### Spacer
+
+`spacer(size=None, **props)`
 - Vertical whitespace element.
 - **size** (*spacing token | float | None*) – Height of the spacer; defaults to `md`.
 - `**props` – Additional keyword arguments stored on the node.
@@ -216,7 +238,9 @@ ui.spacer("lg")
 
 ### Data & Media
 
-#### `table(data, columns=None, align=None, col_widths=None, zebra=False, header=True, compact=False, **props)`
+#### Table
+
+`table(data, columns=None, align=None, col_widths=None, zebra=False, header=True, compact=False, **props)`
 - Tabular data renderer supporting Python lists, Pandas DataFrames, and Polars DataFrames.
 - **data** (*Any*) – Source data (list of dicts/lists, Pandas DataFrame, Polars DataFrame).
 - **columns** (*list | None*) – Column order/labels; defaults to keys or dataframe columns.
@@ -241,7 +265,9 @@ rows = [
 ui.table(rows, columns=["Metric", "Value"], zebra=True)
 ```
 
-#### `figure(obj, width=None, height=None, dpi=144, align="start", caption=None, **props)`
+#### Figure
+
+`figure(obj, width=None, height=None, dpi=144, align="start", caption=None, **props)`
 - Embeds figure objects from Matplotlib, Seaborn, Plotnine, Plotly (via Kaleido), or Altair (via `vl-convert`).
 - **obj** (*Any*) – Figure object to render.
 - **width** / **height** (*float | None*) – Target dimensions in points (scale automatically when omitted).
@@ -259,7 +285,9 @@ ax.plot([0, 1, 2], [0, 1, 4])
 ui.figure(fig, caption="Growth trend")
 ```
 
-#### `image(source, width=None, height=None, fit="contain", align="start", caption=None, cache_key=None, **props)`
+#### Image
+
+`image(source, width=None, height=None, fit="contain", align="start", caption=None, cache_key=None, **props)`
 - Embeds images from local paths or HTTP(S) URLs.
 - **source** (*str | Path | bytes*) – File path or URL.
 - **width** / **height** (*spacing token | float | None*) – Target dimensions; tokens resolve to theme spacing values.
@@ -277,7 +305,9 @@ ui.image("assets/logo.png", width="xl", caption="Company mark")
 
 ### Document Structure
 
-#### `cover(title, subtitle=None, meta=None, align="center", page_break=True, **props)`
+#### Cover
+
+`cover(title, subtitle=None, meta=None, align="center", page_break=True, **props)`
 - Generates a dedicated cover page (inserted at the document root).
 - **title** (*str*) – Main heading for the cover page.
 - **subtitle** (*str | None*) – Secondary heading.
@@ -292,7 +322,9 @@ from scriber import ui
 ui.cover("Quarterly Report", subtitle="Q2 2024", meta={"Prepared for": "Acme Co."})
 ```
 
-#### `toc(title="Table of Contents", depth=3, dot_leader=True, page_break=True, title_align="left", **props)`
+#### Table of Contents
+
+`toc(title="Table of Contents", depth=3, dot_leader=True, page_break=True, title_align="left", **props)`
 - Inserts a generated table of contents based on document headings.
 - **title** (*str | None*) – Heading displayed at the top of the TOC.
 - **depth** (*int*) – Maximum heading depth to include (clamped between 1 and 6).
